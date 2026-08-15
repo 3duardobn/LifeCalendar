@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appTitle": "Life Calendar",
+  "onboardingIntro": "Every square is one week of your life. 100 years, 5,200 weeks. Enter your date of birth to see how many weeks you have already lived and how many remain.",
+  "chooseBirthDate": "Choose your date of birth",
+  "seeMyLife": "See my life",
+  "changeDate": "Change date",
+  "toggleTheme": "Toggle theme",
+  "weekOfYear": "Week of the year",
+  "rowYear": "Row (year)",
+  "weeksLived": "Lived",
+  "weeksRemaining": "Remaining",
+  "percentWeeksLived": "% of weeks lived",
+  "birthDate": "Birth date",
+  "ofLabel": "of",
+  "settings": "Settings",
+  "language": "Language",
+  "systemDefault": "System default",
+  "portuguese": "Portuguese",
+  "spanish": "Spanish",
+  "darkMode": "Dark mode",
+  "change": "Change"
+}

@@ -1,0 +1,71 @@
+# Life Calendar
+
+Visualize sua vida em semanas: cada quadrado é uma semana. 100 anos, 5.200 semanas.
+
+A cada semana vivida, um quadrado é preenchido. O quadrado atual é destacado com um
+anel. Toque e arraste para navegar, e use o zoom para explorar o pôster completo.
+
+## Funcionalidades
+
+- Grade de 5.200 semanas (100 anos × 52 semanas), igual ao pôster "Calendar of Your Life".
+- Colunas são as semanas do ano; linhas são os anos de vida.
+- Preenchimento automático a partir da data de nascimento.
+- Painel de estatísticas: semana do ano, fileira (ano), semanas vividas, semanas
+  restantes, porcentagem de semanas vividas e data de nascimento.
+- Zoom e navegação livres pelo pôster (InteractiveViewer).
+- Tema claro (fundo branco, pontos pretos) e escuro (fundo preto, pontos brancos).
+- Suporte a idiomas: português, inglês e espanhol. Segue o idioma do aparelho,
+  com inglês como padrão quando o idioma não é suportado.
+- Configurações para alterar data de nascimento, idioma e tema.
+
+## Captura de tela
+
+*Em breve.*
+
+## Requisitos
+
+- Flutter SDK 3.x (testado com 3.41.9 stable)
+- Android SDK para build de APK
+
+## Como executar
+
+```bash
+export PATH="$HOME/sdk/flutter/bin:$PATH"
+flutter pub get
+flutter run
+```
+
+## Build de release
+
+```bash
+flutter build apk --release
+```
+
+O APK é gerado em `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Testes
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Estrutura do projeto
+
+```
+lib/
+├── app/            # Widget raiz e navegação
+├── core/           # Tema e utilitários
+├── data/           # Persistência (SharedPreferences)
+├── domain/         # Lógica de cálculo pura e testável
+└── presentation/   # Telas (onboarding, pôster, configurações)
+test/               # Testes de unidade e widget
+```
+
+A lógica de cálculo fica em `lib/domain/life_calculator.dart`, sem dependências de
+Flutter, coberta por testes em `test/`.
+
+## Licença
+
+Este projeto é licenciado sob a **GNU General Public License v2.0** (GPL-2.0), a
+mesma licença usada pelo kernel Linux. Consulte o arquivo [LICENSE](LICENSE).

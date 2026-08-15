@@ -1,0 +1,23 @@
+{
+  "@@locale": "es",
+  "appTitle": "Calendario de la Vida",
+  "onboardingIntro": "Cada cuadrado es una semana de tu vida. 100 años, 5.200 semanas. Introduce tu fecha de nacimiento para ver cuántas semanas ya has vivido y cuántas te quedan.",
+  "chooseBirthDate": "Elegir fecha de nacimiento",
+  "seeMyLife": "Ver mi vida",
+  "changeDate": "Cambiar fecha",
+  "toggleTheme": "Cambiar tema",
+  "weekOfYear": "Semana del año",
+  "rowYear": "Fila (año)",
+  "weeksLived": "Vividas",
+  "weeksRemaining": "Quedan",
+  "percentWeeksLived": "% de semanas vividas",
+  "birthDate": "Nacimiento",
+  "ofLabel": "de",
+  "settings": "Configuración",
+  "language": "Idioma",
+  "systemDefault": "Predeterminado del sistema",
+  "portuguese": "Portugués",
+  "spanish": "Español",
+  "darkMode": "Modo oscuro",
+  "change": "Cambiar"
+}
