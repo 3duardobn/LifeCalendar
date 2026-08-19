@@ -1,0 +1,7 @@
+First version:
+• Grid of 5,200 weeks (100 years × 52 weeks)
+• Automatic fill from your date of birth
+• Stats panel with current week, year of life and weeks ahead
+• Free zoom and pan across the poster
+• Light and dark theme
+• Languages: Portuguese, English and Spanish

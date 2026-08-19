@@ -1,0 +1,7 @@
+Primeira versão:
+• Grade de 5.200 semanas (100 anos × 52 semanas)
+• Preenchimento automático a partir da data de nascimento
+• Painel de estatísticas com semana atual, ano de vida e semanas futuras
+• Zoom e navegação livres pelo pôster
+• Tema claro e escuro
+• Idiomas: português, inglês e espanhol

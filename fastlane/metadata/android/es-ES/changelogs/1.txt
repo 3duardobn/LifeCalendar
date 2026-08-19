@@ -1,0 +1,7 @@
+Primera versión:
+• Cuadrícula de 5.200 semanas (100 años × 52 semanas)
+• Relleno automático a partir de la fecha de nacimiento
+• Panel de estadísticas con semana actual, año de vida y semanas futuras
+• Zoom y navegación libres por el póster
+• Tema claro y oscuro
+• Idiomas: portugués, inglés y español

@@ -30,19 +30,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toggleTheme => 'Toggle theme';
 
   @override
-  String get weekOfYear => 'Week of the year';
+  String get weekOfYear => 'Current week';
 
   @override
-  String get rowYear => 'Row (year)';
+  String get rowYear => 'Year of life';
 
   @override
-  String get weeksLived => 'Lived';
+  String get weeksLived => 'Weeks lived';
 
   @override
-  String get weeksRemaining => 'Remaining';
+  String get weeksRemaining => 'Ahead';
 
   @override
-  String get percentWeeksLived => '% of weeks lived';
+  String get percentWeeksLived => '% of life';
 
   @override
   String get birthDate => 'Birth date';
@@ -70,4 +70,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get change => 'Change';
+
+  @override
+  String get settingsLicense => 'Project License';
+
+  @override
+  String get settingsLicenseText =>
+      'This project is licensed under the GNU General Public License v2.0 (GPL-2.0).';
+
+  @override
+  String get settingsGithub => 'GitHub repository';
+
+  @override
+  String get settingsWebsite => 'Website';
+
+  @override
+  String get settingsContact => 'Contact';
+
+  @override
+  String get settingsContactSub => 'Questions, suggestions and bug reports';
 }

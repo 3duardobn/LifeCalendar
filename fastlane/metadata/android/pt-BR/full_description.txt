@@ -1,0 +1,14 @@
+Cada quadrado é uma semana da sua vida. Uma grade de 5.200 semanas (100 anos × 52 semanas) que se preenche automaticamente a partir da sua data de nascimento.
+
+A cada semana vivida, um quadrado é preenchido. O quadrado da semana atual é destacado com um anel. Toque e arraste para navegar, e use o zoom para explorar o pôster completo.
+
+Recursos:
+• Grade de 5.200 semanas (100 anos × 52 semanas)
+• Preenchimento automático a partir da data de nascimento
+• Painel de estatísticas: semana atual, ano de vida, semanas vividas e futuras
+• Zoom e navegação livres pelo pôster
+• Tema claro e escuro
+• Suporte a português, inglês e espanhol
+• Sem anúncios, sem rastreamento, sem coleta de dados
+
+O aplicativo é software livre (GPL-2.0).

@@ -7,16 +7,19 @@ Calendar** (removida toda referência ao pôster da Kurzgesagt).
 
 ## Ambiente
 
-- **Flutter SDK**: `~/sdk/flutter/bin/flutter` (versão 3.41.9, stable).
+- **Flutter SDK**: `~/sdk/flutter/bin/flutter` (versão 3.41.7, stable).
   Adicione ao PATH com:
   ```bash
   export PATH="$HOME/sdk/flutter/bin:$PATH"
   ```
-- **Android SDK**: `ANDROID_HOME=/home/eduardo/.local/share/android/Sdk`
-  (o SDK fica em `~/.local/share/android/Sdk`; há um espelho em
-  `~/Android/Sdk`, usado pelo VenceHoje; em `/home/eduardo/.local/share/android/Sdk`).
-- **Java**: usar **17** para builds Android (`export JAVA_HOME=/usr/lib/jvm/java-17-openjdk`),
-  porque o Java 26 causa problemas com o Gradle/AGP desta versão.
+- **Android SDK**: `ANDROID_HOME=/home/eduardo/Android/Sdk`
+  (o SDK fica em `~/Android/Sdk`; há um espelho em
+  `~/.local/share/android/Sdk`, usado pelo VenceHoje).
+- **Java**: usar **17** para builds Android. O Java 17 está no sdkman:
+  `JAVA_HOME=/home/eduardo/.sdkman/candidates/java/17.0.17-tem`. O Flutter
+  detecta o JDK do Android Studio (Java 25) por padrão e isso quebra o
+  Gradle/AGP — corrigir com `flutter config --jdk-dir="$JAVA_HOME"` (já feito
+  na máquina e embutido no `build.sh`).
 
 ## Comandos de verificação
 
@@ -29,12 +32,18 @@ flutter build appbundle --release  # gera build/app/outputs/bundle/release/app-r
 
 ## Build e CI/CD
 
-- **`build.sh`** (raiz): build completo local — analyze + test + APK + AAB.
-  Exporta as variáveis de ambiente de Flutter/Android/Java automaticamente.
+- `build.sh` (raiz): build completo local — analyze + test + APK + AAB.
+  Exporta as variáveis de ambiente de Flutter/Android/Java automaticamente e
+  roda `flutter config --jdk-dir="$JAVA_HOME"`.
 - **`.github/workflows/build.yml`**: dispara no push de tag `v*` ou manual
   (`workflow_dispatch`). Roda analyze + test, constrói APK e AAB, **cria release
   no GitHub** (nome "Life Calendar <tag>") com os dois artefatos e verifica a
   assinatura do APK com `apksigner`.
+- **F-Droid**: metadados em `fdroid/dev.edbn.lifecalendar.yml` (submeter via
+  fork do fdroiddata, copiando para `metadata/`). Listagens/i18n ficam em
+  `fastlane/metadata/android/{pt-BR,en-US,es-ES}/` (título, descrições,
+  changelogs e ícone). O F-Droid constrói de tags `v*` com `srclibs: flutter@3.41.7`
+  e assina com a chave deles.
 - **Assinatura no CI**: se os secrets do repo existirem, o Gradle assina com o
   keystore real; senão usa a debug key. Secrets usados no workflow:
   `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
@@ -110,16 +119,16 @@ flutter build appbundle --release  # gera build/app/outputs/bundle/release/app-r
 
 - `InteractiveViewer` com `constrained: false` (se for `constrained: true`,
   corta a última fileira do pôster) e `minScale: 0.1, maxScale: 50`.
-- Colunas = semanas, linhas = anos (`row = weekIndex ~/ 52`,
-  `column = weekIndex % 52`).
 
 ## Regras do modelo de vida
 
 - Expectativa de vida: **100 anos = 5.200 semanas**.
 - 52 colunas (semanas do ano) × 100 linhas (anos de vida).
-- `weeksLived = (hoje - nascimento).inDays ~/ 7`.
-- `currentWeekIndex = weeksLived + 1`; `row = (currentWeekIndex - 1) ~/ 52`;
-  `weekOfYear = (currentWeekIndex - 1) % 52 + 1`.
+- Modelo **alinhado ao aniversário**: `row = idade em anos completos`;
+  `weekOfYear = dias desde o último aniversário ~/ 7 + 1`. Assim a fileira
+  enche conforme o aniversário se aproxima (sem o desvio acumulado de
+  contar blocos fixos de 52 semanas desde o nascimento).
+- `currentWeekIndex = row * 52 + weekOfYear`; `weeksLived = currentWeekIndex - 1`.
 - Semana atual destacada (anel); semanas vividas preenchidas; futuras em contorno.
 - `PosterScreen` recalcula stats em `didUpdateWidget` quando `birthDate` muda
   (sem isso, trocar a data não re-renderiza até reabrir o app).

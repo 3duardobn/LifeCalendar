@@ -1,0 +1,14 @@
+Every square is one week of your life. A grid of 5,200 weeks (100 years × 52 weeks) that fills automatically from your date of birth.
+
+Each week you live fills one square. The current week is highlighted with a ring. Tap and drag to navigate, and use the zoom to explore the full poster.
+
+Features:
+• Grid of 5,200 weeks (100 years × 52 weeks)
+• Automatic fill from your date of birth
+• Stats panel: current week, year of life, weeks lived and weeks ahead
+• Free zoom and pan across the poster
+• Light and dark theme
+• Portuguese, English and Spanish support
+• No ads, no tracking, no data collection
+
+The app is free software (GPL-2.0).

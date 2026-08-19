@@ -141,31 +141,31 @@ abstract class AppLocalizations {
   /// No description provided for @weekOfYear.
   ///
   /// In en, this message translates to:
-  /// **'Week of the year'**
+  /// **'Current week'**
   String get weekOfYear;
 
   /// No description provided for @rowYear.
   ///
   /// In en, this message translates to:
-  /// **'Row (year)'**
+  /// **'Year of life'**
   String get rowYear;
 
   /// No description provided for @weeksLived.
   ///
   /// In en, this message translates to:
-  /// **'Lived'**
+  /// **'Weeks lived'**
   String get weeksLived;
 
   /// No description provided for @weeksRemaining.
   ///
   /// In en, this message translates to:
-  /// **'Remaining'**
+  /// **'Ahead'**
   String get weeksRemaining;
 
   /// No description provided for @percentWeeksLived.
   ///
   /// In en, this message translates to:
-  /// **'% of weeks lived'**
+  /// **'% of life'**
   String get percentWeeksLived;
 
   /// No description provided for @birthDate.
@@ -221,6 +221,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change'**
   String get change;
+
+  /// No description provided for @settingsLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'Project License'**
+  String get settingsLicense;
+
+  /// No description provided for @settingsLicenseText.
+  ///
+  /// In en, this message translates to:
+  /// **'This project is licensed under the GNU General Public License v2.0 (GPL-2.0).'**
+  String get settingsLicenseText;
+
+  /// No description provided for @settingsGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub repository'**
+  String get settingsGithub;
+
+  /// No description provided for @settingsWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get settingsWebsite;
+
+  /// No description provided for @settingsContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get settingsContact;
+
+  /// No description provided for @settingsContactSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions, suggestions and bug reports'**
+  String get settingsContactSub;
 }
 
 class _AppLocalizationsDelegate

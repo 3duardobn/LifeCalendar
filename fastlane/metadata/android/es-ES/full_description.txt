@@ -1,0 +1,14 @@
+Cada cuadrado es una semana de tu vida. Una cuadrícula de 5.200 semanas (100 años × 52 semanas) que se rellena automáticamente a partir de tu fecha de nacimiento.
+
+Cada semana vivida rellena un cuadrado. El cuadrado de la semana actual se destaca con un anillo. Toca y arrastra para navegar, y usa el zoom para explorar el póster completo.
+
+Características:
+• Cuadrícula de 5.200 semanas (100 años × 52 semanas)
+• Relleno automático a partir de la fecha de nacimiento
+• Panel de estadísticas: semana actual, año de vida, semanas vividas y futuras
+• Zoom y navegación libres por el póster
+• Tema claro y oscuro
+• Soporte de portugués, inglés y español
+• Sin anuncios, sin rastreo, sin recopilación de datos
+
+La aplicación es software libre (GPL-2.0).
