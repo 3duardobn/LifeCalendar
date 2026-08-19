@@ -1,23 +1,26 @@
-# Calendar of Your Life — Plano de Implementação
+# Life Calendar — Plano de Implementação
 
-App Flutter inspirado no pôster **"Calendar of Your Life"** da Kurzgesagt
-(<https://shop-us.kurzgesagt.org/products/lifespan-calendar-poster>). O pôster
-mostra a vida inteira como uma grade de **5.200 pontos** — **100 anos × 52
-semanas** — onde cada ponto é uma semana de vida. A pessoa marca manualmente as
-semanas que já viveu.
+App Flutter Android "Life Calendar": uma grade de **5.200 semanas** (100 anos ×
+52) que se preenche automaticamente a partir da data de nascimento. Cada ponto
+é uma semana de vida.
 
-Este app faz isso **automaticamente**: o usuário informa a data de nascimento e o
+O app faz isso **automaticamente**: o usuário informa a data de nascimento e o
 app preenche as semanas vividas, destaca a semana atual e mostra o status
 (semana atual do ano, em qual fileira/ano está, semanas vividas, semanas
 restantes e % da vida).
+
+> Status atual: **implementado e publicado no GitHub** (branch `main`). Este
+> documento registra as decisões de design. Pendências em `TODO.md`.
 
 ## 1. Objetivo
 
 - Entrada: data de nascimento (persistida localmente via `shared_preferences`).
 - Cálculo automático das semanas vividas a partir de hoje.
 - Grade interativa 52 colunas (semanas) × 100 linhas (anos), com pan e zoom.
-- Painel de status com os principais indicadores.
-- Tema claro (branco, igual ao pôster original B&W) e tema escuro (preto).
+- Painel de status com os principais indicadores (gaveta deslizante).
+- Tema claro (fundo branco, pontos pretos) e tema escuro (fundo preto, pontos
+  brancos).
+- i18n: pt-BR, en, es (idioma segue o aparelho ou é escolhido nas Configurações).
 
 ## 2. Decisões e especificações
 
@@ -25,11 +28,11 @@ restantes e % da vida).
 
 | Item                    | Valor                                   |
 |-------------------------|-----------------------------------------|
-| Expectativa de vida     | 100 anos (igual ao pôster original)     |
+| Expectativa de vida     | 100 anos                                |
 | Semanas por ano         | 52                                      |
 | Total de semanas        | 5.200                                   |
-| Colunas (eixo X)        | 52 = semanas do ano ("Weeks of Life")   |
-| Linhas (eixo Y)         | 100 = anos de vida ("Years of Life")    |
+| Colunas (eixo X)        | 52 = semanas do ano                     |
+| Linhas (eixo Y)         | 100 = anos de vida                      |
 
 ### Cálculo (módulo `life_calculator`)
 
@@ -41,26 +44,18 @@ restantes e % da vida).
 - `weeksRemaining = totalWeeks - weeksLived`.
 - `percentLived = weeksLived / totalWeeks`.
 
-### Fases da vida (eixo direito, cores do pôster Kurzgesagt)
-
-| Fase              | Anos  | Cor        |
-|-------------------|-------|------------|
-| Childhood         | 0–12  | `#ECCBAA`  |
-| Adolescence       | 13–19 | `#F0B7B6`  |
-| Early Adulthood   | 20–34 | `#E69DC8`  |
-| Middle Adulthood  | 35–49 | `#F693DD`  |
-| Mature Adulthood  | 50–79 | `#76D7F6`  |
-| Late Adulthood    | 80–100| `#74E085`  |
-
-Em modo claro (B&W), todas as semanas vividas são pintadas de preto; em modo
-escuro, de branco. A semana atual recebe destaque (anel/contorno). As fases
-podem ser usadas como cores opcionais.
-
 ### Estilo visual
 
 - Modo claro: fundo branco, pontos vividos pretos, futuro em contorno cinza.
 - Modo escuro: fundo preto, pontos vividos brancos, futuro em contorno cinza.
-- Toggle de tema no topo da tela principal.
+- Semana atual destacada com anel/contorno.
+- Toggle de tema: ícone na barra do pôster (não fica nas Configurações).
+
+### Ícone do app
+
+- Gerado por `tool/gen_icon.py` (Python/PIL): fundo branco + grade de pontos
+  escuros (o formato do pôster), com adaptive icon para Android 8+.
+- Regenerar: `python3 tool/gen_icon.py && dart run flutter_launcher_icons`.
 
 ## 3. Estrutura do projeto
 
@@ -68,47 +63,53 @@ podem ser usadas como cores opcionais.
 lib/
 ├── main.dart                     # bootstrap, carrega data salva e roda o app
 ├── app/
-│   └── app.dart                  # MaterialApp, temas, rota inicial
+│   └── app.dart                  # MaterialApp, temas, locale, GlobalKey<NavigatorState>
 ├── core/
 │   ├── constants/
 │   │   └── life_stages.dart      # fases da vida + cores
-│   └── theme/
-│       └── app_theme.dart        # temas claro/escuro (estilo Kurzgesagt)
+│   ├── theme/
+│   │   └── app_theme.dart        # temas claro/escuro
+│   └── utils/
+│       └── date_formatter.dart   # data formatada por locale (DateFormat.yMd)
 ├── domain/
 │   ├── models/
 │   │   └── life_stats.dart       # modelo com todos os indicadores calculados
 │   └── life_calculator.dart      # lógica pura de cálculo (testável)
 ├── data/
 │   └── datasources/
-│       └── birth_date_datasource.dart  # persistência da data via SharedPreferences
+│       └── birth_date_datasource.dart  # persistência: birth_date, is_dark, locale
+├── l10n/
+│   ├── app_en.arb                # inglês (fallback padrão)
+│   ├── app_pt.arb                # português
+│   └── app_es.arb                # espanhol
 └── presentation/
     ├── onboarding/
     │   └── onboarding_screen.dart      # seletor de data de nascimento
     ├── poster/
-    │   ├── poster_screen.dart          # tela principal com o pôster + status
+    │   ├── poster_screen.dart          # pôster + gaveta de stats + AppBar
     │   └── poster_painter.dart         # CustomPainter da grade 52×100
+    ├── settings/
+    │   └── settings_screen.dart        # data de nascimento + idioma
     └── widgets/
-        └── status_panel.dart           # painel de status (rodapé)
+        └── status_panel.dart           # gaveta deslizante (DraggableScrollableSheet)
 ```
 
-## 4. Passos de execução
+## 4. Build e publicação
 
-1. **Instalar Flutter SDK 3.41.9** (mesma versão usada com sucesso no projeto
-   `VenceHoje` desta máquina, para compatibilidade com Gradle/Java).
-   - Path: `~/sdk/flutter_linux_3.41.9-stable/flutter`.
-2. **Criar o projeto** com `flutter create` (plataforma `android`).
-3. **Adicionar dependência** `shared_preferences` para persistir a data.
-4. **Implementar a lógica pura** (`life_calculator`) e cobrir com testes de
-   unidade.
-5. **Implementar a UI**: onboarding (date picker) → pôster (CustomPainter +
-   InteractiveViewer) → painel de status.
-6. **Validar**: `flutter analyze` e `flutter test`.
-7. **Build**: `flutter build apk --release` com `JAVA_HOME` apontando para Java 17.
+- Build local completo: `./build.sh` (analyze + test + APK + AAB).
+- CI: `.github/workflows/build.yml` — analyze + test + APK + AAB assinados,
+  cria release no GitHub no push de tag `v*` (nome "Life Calendar <tag>").
+- Assinatura: usa keystore real se os secrets existirem (`KEYSTORE_BASE64`,
+  `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`), senão a debug key.
+  Verificação do APK com `apksigner verify --print-certs`.
+- Publicar release: `git tag v1.0.0 && git push origin v1.0.0`.
 
 ## 5. Como rodar
 
 ```bash
 export PATH="$HOME/sdk/flutter/bin:$PATH"
+export ANDROID_HOME=/home/eduardo/.local/share/android/Sdk
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 flutter analyze
 flutter test
 flutter build apk --release
@@ -116,13 +117,12 @@ flutter build apk --release
 
 APK gerado em `build/app/outputs/flutter-apk/app-release.apk`.
 
-## 6. Ambiente (levantado no início)
+## 6. Ambiente
 
 | Componente          | Status                                            |
 |---------------------|---------------------------------------------------|
-| Pasta de trabalho   | `~/projetos/vibe_code/calendar_of_lifer` (vazia)  |
-| Flutter SDK         | Não instalado → baixado 3.41.9 em `~/sdk`         |
-| Dart                | 3.13.0 em `/usr/bin/dart` (independe do SDK)      |
-| Android SDK         | `ANDROID_HOME=/home/eduardo/.local/share/android` |
-| Java                | 17 e 26 disponíveis → usar **17** para o build    |
-| AVD disponível      | `Pixel_9a` (não usado; entrega é APK)             |
+| Pasta de trabalho   | `~/projetos/vibe_code/calendar_of_lifer`          |
+| Flutter SDK         | 3.41.9 stable em `~/sdk/flutter`                  |
+| Android SDK         | `ANDROID_HOME=/home/eduardo/.local/share/android/Sdk` |
+| Java                | usar **17** para o build                          |
+| Repo remoto         | `git@github.com:3duardobn/LifeCalendar.git` (main)|
