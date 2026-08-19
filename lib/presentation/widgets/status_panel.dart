@@ -98,14 +98,12 @@ class _StatsContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final percent = (stats.percentLived * 100).clamp(0, 100).toDouble();
-    final percentLabel = percent.toStringAsFixed(1);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         _ProgressHeader(
           percent: percent,
-          percentLabel: percentLabel,
           isDark: isDark,
         ),
         const SizedBox(height: 14),
@@ -158,15 +156,6 @@ class _StatsContent extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: _Metric(
-                  icon: Icons.pie_chart_outline,
-                  label: l10n.percentWeeksLived,
-                  value: '$percentLabel%',
-                  isDark: isDark,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _Metric(
                   icon: Icons.cake_outlined,
                   label: l10n.birthDate,
                   value: formatDate(context, stats.birthDate),
@@ -184,12 +173,10 @@ class _StatsContent extends StatelessWidget {
 class _ProgressHeader extends StatelessWidget {
   const _ProgressHeader({
     required this.percent,
-    required this.percentLabel,
     required this.isDark,
   });
 
   final double percent;
-  final String percentLabel;
   final bool isDark;
 
   @override
@@ -199,25 +186,12 @@ class _ProgressHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Text(
-              l10n.weeksLived,
-              style: TextStyle(
-                color: isDark ? Colors.white70 : Colors.black54,
-                fontSize: 12,
-              ),
-            ),
-            const Spacer(),
-            Text(
-              '$percentLabel%',
-              style: TextStyle(
-                color: isDark ? Colors.white : Colors.black,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
+        Text(
+          l10n.weeksLived,
+          style: TextStyle(
+            color: isDark ? Colors.white70 : Colors.black54,
+            fontSize: 12,
+          ),
         ),
         const SizedBox(height: 6),
         ClipRRect(

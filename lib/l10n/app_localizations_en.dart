@@ -42,9 +42,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeksRemaining => 'Ahead';
 
   @override
-  String get percentWeeksLived => '% of life';
-
-  @override
   String get birthDate => 'Birth date';
 
   @override

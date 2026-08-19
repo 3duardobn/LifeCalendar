@@ -162,12 +162,6 @@ abstract class AppLocalizations {
   /// **'Ahead'**
   String get weeksRemaining;
 
-  /// No description provided for @percentWeeksLived.
-  ///
-  /// In en, this message translates to:
-  /// **'% of life'**
-  String get percentWeeksLived;
-
   /// No description provided for @birthDate.
   ///
   /// In en, this message translates to:

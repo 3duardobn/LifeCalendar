@@ -32,6 +32,9 @@ class PosterScreen extends StatefulWidget {
 class _PosterScreenState extends State<PosterScreen> {
   late LifeStats _stats;
   double _panelExtent = 0.12;
+  final TransformationController _transformationController =
+      TransformationController();
+  double? _fittedWidth;
 
   @override
   void initState() {
@@ -50,6 +53,7 @@ class _PosterScreenState extends State<PosterScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _transformationController.dispose();
     super.dispose();
   }
 
@@ -60,6 +64,15 @@ class _PosterScreenState extends State<PosterScreen> {
     if (updated.currentWeekIndex != _stats.currentWeekIndex) {
       setState(() => _stats = updated);
     }
+  }
+
+  void _fitToWidth(double width) {
+    if (_fittedWidth == width) return;
+    _fittedWidth = width;
+    final scale = width / PosterPainter.getSize().width;
+    final matrix = Matrix4.identity();
+    matrix.scaleByDouble(scale, scale, 1, 1);
+    _transformationController.value = matrix;
   }
 
   @override
@@ -98,6 +111,7 @@ class _PosterScreenState extends State<PosterScreen> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final drawerHeight = constraints.maxHeight * _panelExtent;
+          _fitToWidth(constraints.maxWidth);
           return Stack(
             children: [
               Positioned(
@@ -109,6 +123,8 @@ class _PosterScreenState extends State<PosterScreen> {
                   constrained: false,
                   minScale: 0.1,
                   maxScale: 50,
+                  alignment: Alignment.topLeft,
+                  transformationController: _transformationController,
                   child: SizedBox(
                     width: posterSize.width,
                     height: posterSize.height,
