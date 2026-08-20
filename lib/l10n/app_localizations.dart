@@ -168,6 +168,12 @@ abstract class AppLocalizations {
   /// **'Birth date'**
   String get birthDate;
 
+  /// No description provided for @dateInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'MM/DD/YYYY'**
+  String get dateInputHint;
+
   /// No description provided for @ofLabel.
   ///
   /// In en, this message translates to:

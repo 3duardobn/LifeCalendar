@@ -11,6 +11,7 @@
   "weeksLived": "Semanas vividas",
   "weeksRemaining": "Futuras",
   "birthDate": "Nascimento",
+  "dateInputHint": "DD/MM/AAAA",
   "ofLabel": "de",
   "settings": "Configurações",
   "language": "Idioma",

@@ -11,6 +11,7 @@
   "weeksLived": "Weeks lived",
   "weeksRemaining": "Ahead",
   "birthDate": "Birth date",
+  "dateInputHint": "MM/DD/YYYY",
   "ofLabel": "of",
   "settings": "Settings",
   "language": "Language",

@@ -45,6 +45,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get birthDate => 'Nascimento';
 
   @override
+  String get dateInputHint => 'DD/MM/AAAA';
+
+  @override
   String get ofLabel => 'de';
 
   @override

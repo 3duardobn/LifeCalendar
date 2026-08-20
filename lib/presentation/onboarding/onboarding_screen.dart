@@ -26,9 +26,17 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   DateTime? _selectedDate;
   DateTime? _lastPicked;
+  final TextEditingController _dateController = TextEditingController();
+
+  @override
+  void dispose() {
+    _dateController.dispose();
+    super.dispose();
+  }
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
+    final locale = Localizations.localeOf(context).languageCode;
     final picked = await showDatePicker(
       context: context,
       initialDate: _lastPicked ??
@@ -36,11 +44,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       firstDate: DateTime(1900),
       lastDate: now,
     );
-    if (picked != null) {
+    if (picked != null && mounted) {
       setState(() {
         _selectedDate = picked;
         _lastPicked = picked;
+        _dateController.text = maskedDate(picked, locale);
       });
+    }
+  }
+
+  void _onManualChanged(String value) {
+    final locale = Localizations.localeOf(context).languageCode;
+    final parsed = tryParseManualDate(value, locale);
+    if (parsed != _selectedDate) {
+      setState(() => _selectedDate = parsed);
     }
   }
 
@@ -94,14 +111,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 style: TextStyle(fontSize: 15, color: muted, height: 1.4),
               ),
               const SizedBox(height: 40),
+              TextField(
+                controller: _dateController,
+                onChanged: _onManualChanged,
+                keyboardType: TextInputType.number,
+                inputFormatters: [DateInputFormatter()],
+                textAlign: TextAlign.center,
+                decoration: InputDecoration(
+                  labelText: l10n.birthDate,
+                  hintText: l10n.dateInputHint,
+                  border: const OutlineInputBorder(),
+                  suffixIcon: const Icon(Icons.cake_outlined),
+                ),
+              ),
+              const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _pickDate,
-                icon: const Icon(Icons.cake_outlined),
-                label: Text(
-                  _selectedDate == null
-                      ? l10n.chooseBirthDate
-                      : formatDate(context, _selectedDate!),
-                ),
+                icon: const Icon(Icons.calendar_month_outlined),
+                label: Text(l10n.chooseBirthDate),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: fg,
                   side: BorderSide(color: fg),
