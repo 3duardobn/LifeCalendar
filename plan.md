@@ -107,9 +107,9 @@ lib/
 ## 5. Como rodar
 
 ```bash
-export PATH="$HOME/sdk/flutter/bin:$PATH"
-export ANDROID_HOME=/home/eduardo/.local/share/android/Sdk
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+export PATH="/home/eduardo/projetos/bin/flutter/flutter/bin:$PATH"
+export ANDROID_HOME=/home/eduardo/Android/Sdk
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 flutter analyze
 flutter test
 flutter build apk --release
@@ -121,8 +121,8 @@ APK gerado em `build/app/outputs/flutter-apk/app-release.apk`.
 
 | Componente          | Status                                            |
 |---------------------|---------------------------------------------------|
-| Pasta de trabalho   | `~/projetos/vibe_code/calendar_of_lifer`          |
-| Flutter SDK         | 3.41.9 stable em `~/sdk/flutter`                  |
-| Android SDK         | `ANDROID_HOME=/home/eduardo/.local/share/android/Sdk` |
-| Java                | usar **17** para o build                          |
+| Pasta de trabalho   | `~/projetos/personal/LifeCalendar`                |
+| Flutter SDK         | 3.41.7 stable em `/home/eduardo/projetos/bin/flutter/flutter` |
+| Android SDK         | `ANDROID_HOME=/home/eduardo/Android/Sdk`          |
+| Java                | usar **17** para o build (`/usr/lib/jvm/java-17-openjdk-amd64`) |
 | Repo remoto         | `git@github.com:3duardobn/LifeCalendar.git` (main)|

@@ -3,9 +3,9 @@
 
 set -euo pipefail
 
-export PATH="$HOME/sdk/flutter/bin:$PATH"
+export PATH="/home/eduardo/projetos/bin/flutter/flutter/bin:$PATH"
 export ANDROID_HOME="${ANDROID_HOME:-/home/eduardo/Android/Sdk}"
-export JAVA_HOME="${JAVA_HOME:-/home/eduardo/.sdkman/candidates/java/17.0.17-tem}"
+export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"
 
 # O Flutter usa o JDK do Android Studio por padrão (Java 25) que quebra o
 # Gradle/AGP desta versão. Força o JDK 17:

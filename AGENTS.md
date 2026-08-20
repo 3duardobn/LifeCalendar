@@ -7,19 +7,19 @@ Calendar** (removida toda referência ao pôster da Kurzgesagt).
 
 ## Ambiente
 
-- **Flutter SDK**: `~/sdk/flutter/bin/flutter` (versão 3.41.7, stable).
-  Adicione ao PATH com:
+- **Flutter SDK**: `/home/eduardo/projetos/bin/flutter/flutter` (versão 3.41.7,
+  stable). Adicione ao PATH com:
   ```bash
-  export PATH="$HOME/sdk/flutter/bin:$PATH"
+  export PATH="/home/eduardo/projetos/bin/flutter/flutter/bin:$PATH"
   ```
 - **Android SDK**: `ANDROID_HOME=/home/eduardo/Android/Sdk`
-  (o SDK fica em `~/Android/Sdk`; há um espelho em
-  `~/.local/share/android/Sdk`, usado pelo VenceHoje).
-- **Java**: usar **17** para builds Android. O Java 17 está no sdkman:
-  `JAVA_HOME=/home/eduardo/.sdkman/candidates/java/17.0.17-tem`. O Flutter
-  detecta o JDK do Android Studio (Java 25) por padrão e isso quebra o
-  Gradle/AGP — corrigir com `flutter config --jdk-dir="$JAVA_HOME"` (já feito
-  na máquina e embutido no `build.sh`).
+  (instalado com `cmdline-tools` + `platform tools` + `platforms;android-36` +
+  `build-tools;35.0.1`).
+- **Java**: usar **17** para builds Android. O Java 17 é o pacote do apt:
+  `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`. O Flutter detecta o JDK do
+  Android Studio (Java 25) por padrão e isso quebra o Gradle/AGP — corrigir
+  com `flutter config --jdk-dir="$JAVA_HOME"` (já feito na máquina e embutido
+  no `build.sh`).
 
 ## Comandos de verificação
 

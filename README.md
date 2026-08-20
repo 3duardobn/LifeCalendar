@@ -24,13 +24,13 @@ anel. Toque e arraste para navegar, e use o zoom para explorar o pôster complet
 
 ## Requisitos
 
-- Flutter SDK 3.x (testado com 3.41.9 stable)
+- Flutter SDK 3.x (testado com 3.41.7 stable)
 - Android SDK para build de APK
 
 ## Como executar
 
 ```bash
-export PATH="$HOME/sdk/flutter/bin:$PATH"
+export PATH="/home/eduardo/projetos/bin/flutter/flutter/bin:$PATH"
 flutter pub get
 flutter run
 ```
