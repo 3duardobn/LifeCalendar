@@ -36,10 +36,13 @@ class _PosterScreenState extends State<PosterScreen> {
       TransformationController();
   double? _fittedWidth;
 
+  Timer? _timer;
+
   @override
   void initState() {
     super.initState();
     _stats = LifeCalculator.calculate(widget.birthDate);
+    _timer = Timer.periodic(const Duration(minutes: 5), (_) => _refresh());
   }
 
   @override
@@ -56,8 +59,6 @@ class _PosterScreenState extends State<PosterScreen> {
     _transformationController.dispose();
     super.dispose();
   }
-
-  Timer? _timer;
 
   void _refresh() {
     final updated = LifeCalculator.calculate(widget.birthDate);
@@ -77,8 +78,6 @@ class _PosterScreenState extends State<PosterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    _timer ??= Timer.periodic(const Duration(minutes: 5), (_) => _refresh());
-
     final l10n = AppLocalizations.of(context);
     final posterSize = PosterPainter.getSize();
     final toolbarColor =

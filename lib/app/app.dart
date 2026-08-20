@@ -88,7 +88,7 @@ class _CalendarOfLiferAppState extends State<CalendarOfLiferApp> {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
-      locale: _localeCode == null ? null : Locale(_localeCode!),
+      locale: _localeCode == null ? null : _parseLocale(_localeCode!),
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -100,9 +100,24 @@ class _CalendarOfLiferAppState extends State<CalendarOfLiferApp> {
     );
   }
 
+  Locale _parseLocale(String code) {
+    final parts = code.split(RegExp(r'[_-]'));
+    if (parts.length >= 2) {
+      return Locale.fromSubtags(
+        languageCode: parts[0],
+        countryCode: parts[1],
+      );
+    }
+    return Locale(code);
+  }
+
   Widget _buildHome() {
     if (!_loaded) {
-      return const SizedBox.shrink();
+      return ColoredBox(
+        color: _isDark
+            ? AppTheme.backgroundDark
+            : AppTheme.backgroundLight,
+      );
     }
 
     final birthDate = _birthDate;
