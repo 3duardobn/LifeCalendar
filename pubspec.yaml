@@ -3,7 +3,7 @@
 name: life_calendar
 description: "Life Calendar - visualize sua vida em semanas: 100 anos, 5.200 semanas."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.11.5
