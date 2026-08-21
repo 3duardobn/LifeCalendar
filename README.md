@@ -1,22 +1,32 @@
 # Life Calendar
 
+<p align="center">
+  <img src="assets/store/feature_graphic.png" alt="Life Calendar" width="480" />
+</p>
+
 Visualize sua vida em semanas: cada quadrado é uma semana. 100 anos, 5.200 semanas.
 
 A cada semana vivida, um quadrado é preenchido. O quadrado atual é destacado com um
 anel. Toque e arraste para navegar, e use o zoom para explorar o pôster completo.
 
+## Baixar
+
+- **APK / AAB**: [Releases](https://github.com/3duardobn/LifeCalendar/releases)
+- **F-Droid**: em processo de submissão
+- **Google Play**: em breve
+
 ## Funcionalidades
 
-- Grade de 5.200 semanas (100 anos × 52 semanas), igual ao pôster "Calendar of Your Life".
+- Grade de 5.200 semanas (100 anos × 52 semanas).
 - Colunas são as semanas do ano; linhas são os anos de vida.
 - Preenchimento automático a partir da data de nascimento.
 - Painel de estatísticas: semana do ano, fileira (ano), semanas vividas, semanas
   restantes, porcentagem de semanas vividas e data de nascimento.
-- Zoom e navegação livres pelo pôster (InteractiveViewer).
+- Zoom e navegação livres pelo pôster.
 - Tema claro (fundo branco, pontos pretos) e escuro (fundo preto, pontos brancos).
 - Suporte a idiomas: português, inglês e espanhol. Segue o idioma do aparelho,
   com inglês como padrão quando o idioma não é suportado.
-- Configurações para alterar data de nascimento, idioma e tema.
+- **Sem anúncios, sem rastreamento, sem coleta de dados** — funciona 100% offline.
 
 ## Captura de tela
 
@@ -30,7 +40,6 @@ anel. Toque e arraste para navegar, e use o zoom para explorar o pôster complet
 ## Como executar
 
 ```bash
-export PATH="/home/eduardo/projetos/bin/flutter/flutter/bin:$PATH"
 flutter pub get
 flutter run
 ```
@@ -39,9 +48,11 @@ flutter run
 
 ```bash
 flutter build apk --release
+flutter build appbundle --release
 ```
 
-O APK é gerado em `build/app/outputs/flutter-apk/app-release.apk`.
+Artefatos em `build/app/outputs/flutter-apk/app-release.apk` e
+`build/app/outputs/bundle/release/app-release.aab`.
 
 ## Testes
 
