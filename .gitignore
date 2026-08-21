@@ -50,3 +50,8 @@ app.*.map.json
 # Local-only publishing checklists
 /docs/play-store-checklist.md
 /docs/fdroid-checklist.md
+
+# Assinatura de release
+key.properties
+*.jks
+*.keystore
