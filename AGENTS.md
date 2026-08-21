@@ -44,12 +44,18 @@ flutter build appbundle --release  # gera build/app/outputs/bundle/release/app-r
   `fastlane/metadata/android/{pt-BR,en-US,es-ES}/` (título, descrições,
   changelogs e ícone). O F-Droid constrói de tags `v*` com `srclibs: flutter@3.41.7`
   e assina com a chave deles.
-- **Assinatura no CI**: se os secrets do repo existirem, o Gradle assina com o
-  keystore real; senão usa a debug key. Secrets usados no workflow:
-  `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
-  O `build.gradle.kts` lê as env vars `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`,
-  `KEY_ALIAS`, `KEY_PASSWORD` e só configura a assinatura de release se todas
-  estiverem presentes.
+- **Assinatura (local e CI)**: a keystore NÃO vive neste repo — fica
+  centralizada em `~/projetos/personal/keystores/lifecalendar.jks`
+  (alias `lifecalendar`), compartilhada com os outros apps do dev (roleta,
+  libras_dicionario). Ver `~/projetos/personal/keystores/README.md`.
+  - Local: `build.sh` importa `signing.env` e exporta `KEYSTORE_PATH`,
+    `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`; sem elas o Gradle usa a
+    debug key.
+  - CI: secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
+    `KEY_PASSWORD` já configurados no repo com ESTA keystore. O Gradle só
+    assina em modo release se todas as env vars estiverem presentes.
+  - Backup criptografado das chaves em `~/Backups`/`~/Koofr` (`*.age`, senha
+    no Bitwarden). Perder jks/senha = impossível atualizar o app publicado.
 - **Identidade Android**: applicationId/namespace = `dev.edbn.lifecalendar`
   (package antigo `com.eduardobn.calendar_of_lifer` foi movido para a lixeira
   com `trash-put`). `MainActivity` em
