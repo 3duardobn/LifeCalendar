@@ -27,6 +27,7 @@ anel. Toque e arraste para navegar, e use o zoom para explorar o pôster complet
 - Suporte a idiomas: português, inglês e espanhol. Segue o idioma do aparelho,
   com inglês como padrão quando o idioma não é suportado.
 - **Sem anúncios, sem rastreamento, sem coleta de dados** — funciona 100% offline.
+  Consulte a [Política de Privacidade](https://edbn.dev/lifecalendar/privacy).
 
 ## Captura de tela
 
