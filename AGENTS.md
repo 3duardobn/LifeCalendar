@@ -1,7 +1,7 @@
 # AGENTS.md — Life Calendar
 
-App Flutter Android "Life Calendar" (também chamado "Calendar of Your Life" no
-início): uma grade de **5.200 semanas** (100 anos × 52) que se preenche
+App Flutter Android + Web "Life Calendar" (também chamado "Calendar of Your
+Life" no início): uma grade de **5.200 semanas** (100 anos × 52) que se preenche
 automaticamente a partir da data de nascimento. Nome de exibição: **Life
 Calendar** (removida toda referência ao pôster da Kurzgesagt).
 
@@ -28,7 +28,25 @@ flutter analyze   # lint estático — deve passar sem warnings
 flutter test      # testes de unidade da lógica de cálculo
 flutter build apk --release   # gera build/app/outputs/flutter-apk/app-release.apk
 flutter build appbundle --release  # gera build/app/outputs/bundle/release/app-release.aab
+flutter build web --release --base-href="/LifeCalendar/"  # gera build/web/
 ```
+
+## Web (GitHub Pages)
+
+- Plataforma `web/` gerada com `flutter create --platforms=web .`; mesmo código
+  Dart do Android (shared_preferences → localStorage, url_launcher → web).
+- **Deploy**: `.github/workflows/deploy-web.yml` dispara no push da `main`
+  (ignora mudanças só-de-Android/fastlane/fdroid/md) ou manual. Roda analyze +
+  test + `flutter build web --release --base-href="/LifeCalendar/"` e publica
+  com as actions oficiais do Pages (`upload-pages-artifact`/`deploy-pages`).
+  Requer Settings → Pages → Source: "GitHub Actions" habilitado uma vez.
+- **URL**: https://3duardobn.github.io/LifeCalendar/ — o `--base-href` é
+  OBRIGATÓRIO em URL de projeto; sem ele os assets 404. Local: `flutter run -d chrome`.
+- `web/index.html`: título/meta description "Life Calendar", theme-color claro/
+  escuro, `<base href="$FLUTTER_BASE_HREF">` (placeholder injetado no build).
+- Ícones web (`web/favicon.png`, `web/icons/*.png`) são redimensionamentos do
+  `assets/icon/icon.png` via PIL — regenerar junto com o ícone do app.
+- `manifest.json` PWA: nome "Life Calendar", fundo/tema branco, standalone.
 
 ## Build e CI/CD
 

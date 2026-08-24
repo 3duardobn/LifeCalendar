@@ -11,6 +11,7 @@ anel. Toque e arraste para navegar, e use o zoom para explorar o pôster complet
 
 ## Baixar
 
+- **Web**: https://3duardobn.github.io/LifeCalendar/
 - **APK / AAB**: [Releases](https://github.com/3duardobn/LifeCalendar/releases)
 - **F-Droid**: em processo de submissão
 - **Google Play**: em breve
@@ -37,15 +38,19 @@ anel. Toque e arraste para navegar, e use o zoom para explorar o pôster complet
 
 - Flutter SDK 3.x (testado com 3.41.7 stable)
 - Android SDK para build de APK
+- Navegador (Chrome) para rodar/buildar a versão web
 
 ## Como executar
 
 ```bash
 flutter pub get
-flutter run
+flutter run            # Android
+flutter run -d chrome  # Web
 ```
 
 ## Build de release
+
+Android:
 
 ```bash
 flutter build apk --release
@@ -54,6 +59,15 @@ flutter build appbundle --release
 
 Artefatos em `build/app/outputs/flutter-apk/app-release.apk` e
 `build/app/outputs/bundle/release/app-release.aab`.
+
+Web (GitHub Pages, URL de projeto `/LifeCalendar/`):
+
+```bash
+flutter build web --release --base-href="/LifeCalendar/"
+```
+
+Saída em `build/web/`. O deploy para o GitHub Pages é automático no push da
+`main` via `.github/workflows/deploy-web.yml`.
 
 ## Testes
 

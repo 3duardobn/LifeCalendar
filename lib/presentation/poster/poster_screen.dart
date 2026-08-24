@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../domain/life_calculator.dart';
 import '../../domain/models/life_stats.dart';
 import '../../l10n/app_localizations.dart';
+import '../widgets/poster_viewer.dart';
 import '../widgets/status_panel.dart';
 import 'poster_painter.dart';
 
@@ -118,20 +119,19 @@ class _PosterScreenState extends State<PosterScreen> {
                 left: 0,
                 right: 0,
                 bottom: drawerHeight,
-                child: InteractiveViewer(
-                  constrained: false,
+                child: PosterViewer(
+                  controller: _transformationController,
+                  viewportSize: Size(
+                    constraints.maxWidth,
+                    constraints.maxHeight - drawerHeight,
+                  ),
+                  childSize: posterSize,
                   minScale: 0.1,
                   maxScale: 50,
-                  alignment: Alignment.topLeft,
-                  transformationController: _transformationController,
-                  child: SizedBox(
-                    width: posterSize.width,
-                    height: posterSize.height,
-                    child: CustomPaint(
-                      painter: PosterPainter(
-                        stats: _stats,
-                        isDark: widget.isDark,
-                      ),
+                  child: CustomPaint(
+                    painter: PosterPainter(
+                      stats: _stats,
+                      isDark: widget.isDark,
                     ),
                   ),
                 ),

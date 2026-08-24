@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -9,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../presentation/onboarding/onboarding_screen.dart';
 import '../presentation/poster/poster_screen.dart';
 import '../presentation/settings/settings_screen.dart';
+import '../presentation/widgets/app_frame.dart';
 
 class CalendarOfLiferApp extends StatefulWidget {
   const CalendarOfLiferApp({super.key, required this.datasource});
@@ -96,6 +98,8 @@ class _CalendarOfLiferAppState extends State<CalendarOfLiferApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, child) =>
+          kIsWeb ? AppFrame(child: child!) : child!,
       home: _buildHome(),
     );
   }
