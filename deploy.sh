@@ -3,9 +3,38 @@
 
 set -euo pipefail
 
-export PATH="/home/eduardo/projetos/bin/flutter/flutter/bin:$PATH"
-export ANDROID_HOME="${ANDROID_HOME:-/home/eduardo/Android/Sdk}"
-export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Flutter SDK
+if ! command -v flutter >/dev/null 2>&1; then
+  if [ -d "$HOME/sdk/flutter/bin" ]; then
+    export PATH="$HOME/sdk/flutter/bin:$PATH"
+  elif [ -d "$HOME/projetos/bin/flutter/flutter/bin" ]; then
+    export PATH="$HOME/projetos/bin/flutter/flutter/bin:$PATH"
+  fi
+fi
+
+# Android SDK
+if [ -z "${ANDROID_HOME:-}" ] || [ ! -d "$ANDROID_HOME" ]; then
+  if [ -d "$HOME/.local/share/android" ]; then
+    export ANDROID_HOME="$HOME/.local/share/android"
+  elif [ -d "$HOME/Android/Sdk" ]; then
+    export ANDROID_HOME="$HOME/Android/Sdk"
+  fi
+fi
+
+# Java 17
+if [ -z "${JAVA_HOME:-}" ] || [ ! -d "$JAVA_HOME" ]; then
+  if [ -d "/usr/lib/jvm/java-17-openjdk" ]; then
+    export JAVA_HOME="/usr/lib/jvm/java-17-openjdk"
+  elif [ -d "/usr/lib/jvm/java-17-openjdk-amd64" ]; then
+    export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+  elif [ -d "$HOME/.sdkman/candidates/java/17.0.17-tem" ]; then
+    export JAVA_HOME="$HOME/.sdkman/candidates/java/17.0.17-tem"
+  elif [ -d "$HOME/.sdkman/candidates/java/current" ]; then
+    export JAVA_HOME="$HOME/.sdkman/candidates/java/current"
+  fi
+fi
 
 ADB="$ANDROID_HOME/platform-tools/adb"
 SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"

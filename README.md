@@ -1,6 +1,10 @@
 # Life Calendar
 
 <p align="center">
+  <a href="https://0rwx.com"><img src="https://img.shields.io/badge/0rwx-x%20%7C%20execute-critical?style=flat-square" alt="0rwx: x (Execute)" /></a>
+</p>
+
+<p align="center">
   <img src="assets/store/feature_graphic.png" alt="Life Calendar" width="480" />
 </p>
 
@@ -90,6 +94,12 @@ test/               # Testes de unidade e widget
 
 A lógica de cálculo fica em `lib/domain/life_calculator.dart`, sem dependências de
 Flutter, coberta por testes em `test/`.
+
+## Transparência de IA (0rwx: x)
+
+Este projeto adota a classificação do **[Framework 0rwx](https://0rwx.com/)** no nível **x (Execute / "I curate")**.
+
+O desenvolvimento adota fluxo *vibe coding* e sistemas agênticos autônomos de IA (Claude, Gemini, Jules, Antigravity). O mantenedor humano atua na concepção de requisitos, curadoria e validação rigorosa do comportamento no app e na web. Para detalhes completos das diretrizes e contribuições, veja [0rwx.md](0rwx.md).
 
 ## Licença
 
